@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import Base from "../../layouts/Base.astro";
-import PostList from "../../components/PostList.astro";
+import BlogLayout from "../../layouts/BlogLayout.astro";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -10,20 +9,8 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
 ---
 
-<Base title="blog | revati tambe">
-    <h1 class="text-3xl font-medium my-4 mb-6">Blog</h1>
-
-    <p class="mb-6">coming soon!</p>
-
-    <div class="flex flex-wrap gap-4 text-sm mb-8">
-        <a href="/blog" class="font-bold">
-            all
-        </a>
-
-        {tags.map((tag) => (
-            <a href={`/blog/tags/${tag}`}>{tag}</a>
-        ))}
-    </div>
-
-    <PostList posts={posts} />
-</Base>
+<BlogLayout
+    posts={posts}
+    tags={tags}
+    activeTag="all"
+/>
