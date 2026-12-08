@@ -1,30 +1,122 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @font-face {
-    font-family: 'Instrument Serif';
-    src: url('/fonts/instrument-serif-v5-latin-regular.woff2') format('woff');
-    font-weight: normal;
+    font-family: "Basis Grotesque";
+    src: url("/fonts/BasisGrotesqueArabicPro-Light.ttf") format("truetype");
+    font-weight: 300;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'EB Garamond';
-    src: url('/fonts/eb-garamond-v31-latin-regular.woff2') format('woff');
-    font-weight: normal;
+    font-family: "Basis Grotesque";
+    src: url("/fonts/BasisGrotesqueArabicPro-Regular.ttf") format("truetype");
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
+
+@font-face {
+    font-family: "Basis Grotesque";
+    src: url("/fonts/BasisGrotesqueArabicPro-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Basis Grotesque";
+    src: url("/fonts/BasisGrotesqueArabicPro-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Basis Grotesque";
+    src: url("/fonts/BasisGrotesqueArabicPro-Black.ttf") format("truetype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Font families */
 
 @theme {
-    --font-serif: 'Instrument Serif', 'serif';
-    --font-sans: 'EB Garamond', 'serif';
-    --color-beige: #f9f7f3;
-    --color-green: #588157;
-    --color-blue: #b8e1f6;
-    --color-pink: #ffdde5;
+    --font-serif: "Times New Roman", Times, serif;
+    --font-basis: "Basis Grotesque", Arial, sans-serif;
 }
 
+/* Site typography */
+
+:root {
+    --site-font: var(--font-basis);
+    --site-weight: 400;
+    --site-font-size: 16px;
+    --site-line-height: 1.65;
+}
+
+/* Global styling */
+
 html {
-    scroll-behavior: smooth;
+    font-family: var(--site-font);
+    font-weight: var(--site-weight);
+    font-size: var(--site-font-size);
+    line-height: var(--site-line-height);
+
+    background: white;
+    color: black;
+}
+
+body {
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: #666;
+}
+
+::selection {
+    background: #e5e5e5;
+    color: black;
+}
+
+/* CV printing */
+
+@page {
+    size: letter;
+    margin: 0.6in;
+}
+
+@media print {
+    html {
+        font-size: 11pt;
+        background: white;
+        color: black;
+    }
+
+    body {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    header,
+    footer {
+        display: none !important;
+    }
+
+    main {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
 }

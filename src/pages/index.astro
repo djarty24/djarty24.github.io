@@ -1,42 +1,23 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar.astro";
-import About from "../components/About.astro";
+import Base from "../layouts/Base.astro";
+import Tanpura from "../components/Tanpura.astro";
 ---
 
-<Layout title="Home">
-	<Navbar />
-	<section class="bg-beige w-full min-h-screen flex flex-col items-center justify-center">
-		<h1 class="font-serif text-8xl text-center">Revati<br />Tambe</h1>
-	</section>
+<Base>
+    <h1 class="text-3xl font-medium mt-4 mb-6">
+        Revati Tambe
+    </h1>
 
-	<!-- <section id="about" class="bg-pink w-full min-h-screen flex flex-col p-0">
-		<div>
-			<h1 class="font-serif text-7xl">About Me</h1>
-			<p class="font-sans text-3xl tracking-tight">Hi there, I&rsquo;m Revati! I&rsquo;m a high school student in the Bay Area, CA.
-				<br />
-				<br />
-				I&rsquo;m curious how the brain works and how tech can help us understand it better. That curiosity has grown into an interest in neurotech and machine learning, where I hope to combine engineering with research to build tools that make a real impact.
-				<br />
-				<br />
-				In my free time you&rsquo;ll find me crafting beats, out for a run, taking digicam photos, playing my guitar, attending hackathons, and cafe hopping.
-			</p>
-		</div>
-		<div>
+    <p>
+        I'm a first-year student at UC San Diego studying computer science and music.
+        Right now, I analyze multi-omics data at the <a href="https://www.teleselab.com/" target="_blank" class="underline">Telese Lab</a>.
+        Previously, I worked on vision transformers at <a href="https://aimi.stanford.edu/" target="_blank" class="underline">Stanford AIMI</a>.
+        I'm interested in machine learning, neuromorphic computing, and anything hardware-related.
 
-		</div>
-	</section> -->
+        <br><br>
+        In my free time I make music, run, and try to play tabla. Occasionally, I write. I'm particularly fond of Hindustani classical music and enjoy experimenting with sound.
 
-	<About />
+    </p>
 
-
-	<section id="projects" class="bg-beige w-full min-h-screen flex flex-col items-center justify-center">
-		<h1 class="font-serif">Revati Tambe</h1>
-	</section>
-	<section class="bg-beige w-full min-h-screen flex flex-col items-center justify-center">
-		<h1 class="font-serif">Revati Tambe</h1>
-	</section>
-	<section id="contact" class="bg-blue w-full min-h-screen flex flex-col items-center justify-center">
-		<h1 class="font-serif">Revati Tambe</h1>
-	</section>
-</Layout>
+    <Tanpura />
+</Base>

@@ -1,0 +1,286 @@
+<div class="tanpura">
+    <canvas id="tanpura-canvas" aria-hidden="true"></canvas>
+
+    <button
+        id="tanpura-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Play ambient drone"
+        data-playing="false"
+    >
+        <span class="button-state play-state">
+            <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M8 5.5 19 12 8 18.5V5.5Z" />
+            </svg>
+
+            <span>What's this?</span>
+        </span>
+
+        <span class="button-state stop-state">
+            <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+            </svg>
+
+            <span>Back to silence</span>
+        </span>
+    </button>
+</div>
+
+<style>
+    .tanpura {
+        position: relative;
+        width: 100%;
+        margin-top: 3rem;
+    }
+
+    canvas {
+        display: block;
+        width: 100%;
+        height: 220px;
+        pointer-events: none;
+    }
+
+    button {
+        display: grid;
+        place-items: center end;
+
+        margin-left: auto;
+        padding: 0.4rem 0;
+
+        background: none;
+        border: none;
+
+        font: inherit;
+        font-size: 0.85rem;
+        line-height: 1.4;
+
+        color: #888;
+        cursor: pointer;
+        text-decoration: none;
+
+        -webkit-tap-highlight-color: transparent;
+
+        transition: color 250ms ease;
+    }
+
+    .button-state {
+        grid-area: 1 / 1;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.4rem;
+
+        white-space: nowrap;
+        pointer-events: none;
+
+        transition: opacity 200ms ease-in-out;
+    }
+
+    .button-state svg {
+        flex-shrink: 0;
+    }
+
+    .play-state {
+        opacity: 1;
+        transition-delay: 250ms;
+    }
+
+    .stop-state {
+        opacity: 0;
+        transition-delay: 0ms;
+    }
+
+    button[data-playing="true"] .play-state {
+        opacity: 0;
+        transition-delay: 0ms;
+    }
+
+    button[data-playing="true"] .stop-state {
+        opacity: 1;
+        transition-delay: 250ms;
+    }
+
+    @media (hover: hover) {
+        button:hover {
+            color: #222;
+            text-decoration: none;
+        }
+    }
+
+    button:focus-visible {
+        outline: 1px solid #aaa;
+        outline-offset: 5px;
+        border-radius: 2px;
+    }
+
+    button:disabled {
+        cursor: wait;
+    }
+
+    @media (max-width: 640px) {
+        canvas {
+            height: 150px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        button,
+        .button-state {
+            transition: none;
+        }
+    }
+</style>
+
+<script>
+    import { Tanpura } from "../scripts/tanpura";
+    import { AsciiRenderer } from "../scripts/ascii";
+
+    const canvas = document.querySelector<HTMLCanvasElement>("#tanpura-canvas");
+
+    const button = document.querySelector<HTMLButtonElement>("#tanpura-toggle");
+
+    if (canvas && button) {
+        const audio = new Tanpura();
+        const renderer = new AsciiRenderer(canvas);
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        );
+
+        let animation: number | null = null;
+        let lastFrame = 0;
+        let lastDraw = 0;
+        let time = 0;
+
+        const FRAME_INTERVAL = 1000 / 30;
+
+        function animate(timestamp: number) {
+            const elapsed = timestamp - lastFrame;
+
+            if (elapsed >= FRAME_INTERVAL) {
+                const deltaTime = Math.min((timestamp - lastDraw) / 1000, 0.1);
+
+                time += deltaTime;
+
+                renderer.draw(time, audio.getEnergies(), deltaTime);
+
+                lastFrame = timestamp - (elapsed % FRAME_INTERVAL);
+
+                lastDraw = timestamp;
+            }
+
+            animation = requestAnimationFrame(animate);
+        }
+
+        function startAnimation() {
+            if (animation !== null || reducedMotion.matches || document.hidden)
+                return;
+
+            lastFrame = performance.now();
+            lastDraw = lastFrame;
+
+            animation = requestAnimationFrame(animate);
+        }
+
+        function stopAnimation() {
+            if (animation !== null) {
+                cancelAnimationFrame(animation);
+                animation = null;
+            }
+        }
+
+        function updateButton(playing: boolean) {
+            button!.dataset.playing = String(playing);
+
+            button!.setAttribute("aria-pressed", String(playing));
+
+            button!.setAttribute(
+                "aria-label",
+                playing ? "Stop ambient drone" : "Play ambient drone",
+            );
+        }
+
+        function stopAudio() {
+            audio.stop();
+            updateButton(false);
+        }
+
+        renderer.draw();
+        startAnimation();
+
+        button.addEventListener("click", async () => {
+            if (audio.isPlaying()) {
+                stopAudio();
+                return;
+            }
+
+            button.disabled = true;
+
+            try {
+                await audio.start();
+                updateButton(true);
+            } catch (error) {
+                console.error(error);
+                stopAudio();
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        const observer = new ResizeObserver(() => {
+            renderer.resize();
+
+            renderer.draw(time, audio.getEnergies());
+        });
+
+        observer.observe(canvas);
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                stopAnimation();
+            } else {
+                startAnimation();
+            }
+        });
+
+        reducedMotion.addEventListener("change", () => {
+            if (reducedMotion.matches) {
+                stopAnimation();
+            } else {
+                startAnimation();
+            }
+        });
+
+        window.addEventListener("pagehide", () => {
+            stopAudio();
+            stopAnimation();
+            observer.disconnect();
+        });
+
+        window.addEventListener("pageshow", () => {
+            observer.observe(canvas);
+            startAnimation();
+        });
+    }
+</script>

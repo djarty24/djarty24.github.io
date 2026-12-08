@@ -1,0 +1,54 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import PostList from "../../../components/PostList.astro";
+
+export async function getStaticPaths() {
+    const posts = (await getCollection(
+        "blog",
+        ({ data }) => !data.draft
+    )).sort(
+        (a, b) => b.data.date.getTime() - a.data.date.getTime()
+    );
+
+    const tags = [...new Set(
+        posts.flatMap((post) => post.data.tags)
+    )].sort();
+
+    return tags.map((tag) => ({
+        params: { tag },
+        props: {
+            posts: posts.filter(
+                (post) => post.data.tags.includes(tag)
+            ),
+            tags,
+        },
+    }));
+}
+
+const { tag } = Astro.params;
+const { posts, tags } = Astro.props;
+---
+
+<Base title={`${tag} | Revati Tambe`}>
+    <h1 class="text-4xl mb-4">Blog</h1>
+
+    <p class="mb-6">
+        A collection of projects, thoughts, and curiosities.
+    </p>
+
+    <div class="flex flex-wrap gap-4 text-sm mb-8">
+        <a href="/blog">all</a>
+
+        {tags.map((item) => (
+            <a
+                href={`/blog/tags/${item}`}
+                class:list={[{ "font-bold": item === tag }]}
+            >
+                {item}
+            </a>
+        ))}
+    </div>
+
+    <PostList posts={posts} />
+</Base>

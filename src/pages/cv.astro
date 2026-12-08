@@ -1,0 +1,237 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="cv | revati tambe">
+
+    <div class="cv">
+
+        <button
+            id="download-cv"
+            class="download-button"
+            type="button"
+        >
+            ↓ download PDF
+        </button>
+
+        <div class="cv-heading">
+            <h1>Revati Tambe</h1>
+
+            <p class="contact">
+                San Diego, CA ·
+                <a href="mailto:YOUR_EMAIL">Email</a> ·
+                <a href="https://github.com/YOUR_USERNAME">
+                    GitHub
+                </a> ·
+                <a href="https://linkedin.com/in/YOUR_USERNAME">
+                    LinkedIn
+                </a>
+            </p>
+        </div>
+
+        <section>
+            <h2>Education</h2>
+
+            <div class="entry">
+                <div class="entry-heading">
+                    <h3>
+                        University of California, San Diego
+                    </h3>
+
+                    <span>Present</span>
+                </div>
+
+                <p class="subtitle">
+                    Computer Science and Music
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Research Experience</h2>
+
+            <div class="entry">
+                <div class="entry-heading">
+                    <h3>Telese Lab, UC San Diego</h3>
+                    <span>Present</span>
+                </div>
+
+                <ul>
+                    <li>
+                        Analyzing multi-omics datasets to
+                        study gene regulation.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-heading">
+                    <h3>Stanford AIMI</h3>
+                </div>
+
+                <ul>
+                    <li>
+                        Worked on vision transformers.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+
+            <div class="entry">
+                <div class="entry-heading">
+                    <h3>Personal Website</h3>
+
+                    <a href="/blog/tags/projects">
+                        projects
+                    </a>
+                </div>
+
+                <ul>
+                    <li>
+                        Built a lightweight personal website
+                        using Astro and Tailwind CSS.
+                    </li>
+
+                    <li>
+                        Developed a Hindustani classical-inspired
+                        audio synthesizer and generative ASCII
+                        visualization.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+</Base>
+
+<style>
+    .cv {
+        position: relative;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .cv-heading {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+        font-weight: 600;
+    }
+
+    .contact {
+        font-size: 0.8rem;
+        color: #555;
+        margin-top: 0.25rem;
+    }
+
+    section {
+        margin-bottom: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        border-bottom: 1px solid #999;
+        padding-bottom: 0.2rem;
+        margin-bottom: 0.8rem;
+    }
+
+    h3 {
+        font-weight: 600;
+    }
+
+    .entry {
+        margin-bottom: 1rem;
+    }
+
+    .entry-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        column-gap: 1rem;
+    }
+
+    .entry-heading span {
+        font-size: 0.85rem;
+        color: #555;
+    }
+
+    .subtitle {
+        font-style: italic;
+    }
+
+    ul {
+        list-style-type: disc;
+        padding-left: 1.2rem;
+        margin-top: 0.3rem;
+    }
+
+    li {
+        margin-bottom: 0.2rem;
+    }
+
+    .download-button {
+        display: block;
+        margin-left: auto;
+        margin-bottom: 1.5rem;
+
+        font-size: 0.8rem;
+        color: #777;
+        cursor: pointer;
+    }
+
+    .download-button:hover {
+        color: black;
+        text-decoration: underline;
+    }
+
+    @media print {
+        .download-button {
+            display: none;
+        }
+
+        .cv {
+            font-size: 11pt;
+            line-height: 1.4;
+        }
+
+        h1 {
+            font-size: 22pt;
+        }
+
+        h2 {
+            font-size: 13pt;
+            break-after: avoid;
+        }
+
+        .entry {
+            break-inside: avoid;
+        }
+
+        .contact,
+        .entry-heading span {
+            color: black;
+        }
+
+        a {
+            color: black;
+            text-decoration: none;
+        }
+    }
+</style>
+
+<script>
+    document
+        .getElementById("download-cv")
+        ?.addEventListener("click", () => {
+            window.print();
+        });
+</script>
