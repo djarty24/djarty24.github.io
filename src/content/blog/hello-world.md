@@ -51,6 +51,35 @@ function calculateForces(joint, load) {
 }
 ```
 
+## Inline math
+
+A sine wave can be expressed as $y(t) = A\sin(2\pi ft)$,
+where $A$ is the amplitude and $f$ is the frequency.
+
+## Display math
+
+The Fourier transform is defined as
+
+$$
+\hat{f}(\omega) =
+\int_{-\infty}^{\infty}
+f(t)e^{-i\omega t}\,dt
+$$
+
+Inline fraction: $\frac{4}{3}$
+
+Larger inline fraction: $\dfrac{4}{3}$
+
+Nested fraction: $\frac{1}{1+\frac{1}{x}}$
+
+Superscripts and subscripts: $x_i^2 + y_j^3$
+
+Square root: $\sqrt{\frac{a}{b}}$
+
+$$
+\frac{-b \pm \sqrt{b^2-4ac}}{2a}
+$$
+
 ## Visuals and Breaks
 
 You can use horizontal rules to cleanly divide sections of a long post.
