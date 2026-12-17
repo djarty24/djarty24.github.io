@@ -1,10 +1,14 @@
+---
+import { email, github, linkedin } from "../lib/contact";
+---
+
 <footer class="py-4 text-center text-sm">
     <div class="flex flex-wrap justify-center items-center gap-x-2 text-gray-700">
-        <a href="mailto:rtambe@ucsd.edu">Mail</a>
+        <a href={`mailto:${email}`}>Mail</a>
 
         <span>·</span>
 
-        <a href="https://github.com/djarty24"
+        <a href={github}
            target="_blank"
            rel="noopener noreferrer">
             GitHub
@@ -12,7 +16,7 @@
 
         <span>·</span>
 
-        <a href="https://linkedin.com/in/revati-tambe"
+        <a href={linkedin}
            target="_blank"
            rel="noopener noreferrer">
             LinkedIn

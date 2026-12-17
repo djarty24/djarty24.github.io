@@ -1,16 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
+import { email, github } from "../lib/contact";
 ---
 
 <Base title="cv | revati tambe">
-
     <div class="cv">
-
-        <button
-            id="download-cv"
-            class="download-button"
-            type="button"
-        >
+        <button id="download-cv" class="download-button" type="button">
             ↓ download PDF
         </button>
 
@@ -20,12 +15,13 @@ import Base from "../layouts/Base.astro";
             <p class="contact">
                 San Diego, CA
                 <span class="px-1.5">·</span>
-                <a href="mailto:rtambe@ucsd.edu" target="_blank">Email</a>
+                <a href={`mailto:${email}`} class="email-link">
+                    <span class="screen-only">Email</span>
+                    <span class="print-only">{email}</span>
+                </a>
                 <span class="px-1.5">·</span>
-                <a href="https://github.com/djarty24" target="_blank">GitHub</a>
-                <span class="px-1.5">·</span>
-                <a href="https://linkedin.com/in/revati-tambe" target="_blank">
-                    LinkedIn
+                <a href={github} target="_blank" rel="noopener noreferrer">
+                    GitHub
                 </a>
             </p>
         </div>
@@ -35,20 +31,16 @@ import Base from "../layouts/Base.astro";
 
             <div class="entry">
                 <div class="entry-heading">
-                    <h3>
-                        University of California, San Diego
-                    </h3>
+                    <h3>University of California, San Diego</h3>
 
                     <span>Sep 2026 - Present</span>
                 </div>
 
-                <p class="subtitle">
-                    B.S. Computer Science
-                </p>
+                <p class="subtitle">B.S. Computer Science</p>
             </div>
         </section>
 
-<!-- 
+        <!-- 
         <section>
             <h2>Research Experience</h2>
 
@@ -105,9 +97,7 @@ import Base from "../layouts/Base.astro";
                 </ul>
             </div>
         </section> -->
-
     </div>
-
 </Base>
 
 <style>
@@ -195,6 +185,10 @@ import Base from "../layouts/Base.astro";
         text-decoration: underline;
     }
 
+    .print-only {
+        display: none;
+    }
+
     @media print {
         .download-button {
             display: none;
@@ -227,13 +221,28 @@ import Base from "../layouts/Base.astro";
             color: black;
             text-decoration: none;
         }
+
+        .screen-only {
+            display: none;
+        }
+
+        .print-only {
+            display: inline;
+        }
+
+        .contact a {
+            color: black;
+            text-decoration: underline;
+        }
+
+        .contact .email-link {
+            text-decoration: none;
+        }
     }
 </style>
 
 <script>
-    document
-        .getElementById("download-cv")
-        ?.addEventListener("click", () => {
-            window.print();
-        });
+    document.getElementById("download-cv")?.addEventListener("click", () => {
+        window.print();
+    });
 </script>
