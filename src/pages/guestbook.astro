@@ -3,7 +3,680 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="guestbook | revati tambe">
-    <h1 class="text-3xl font-medium mt-4 mb-6">Guestbook</h1>
+    <h1 class="text-3xl font-medium my-4 mb-6">
+        Guestbook
+    </h1>
 
-    <p>Leave me a note! This feature is coming soon.</p>
+    <p class="mb-6">
+        Thanks for stopping by! Feel free to leave a note.
+    </p>
+
+    <button
+        id="envelope-toggle"
+        class="envelope-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="envelope-content"
+    >
+        <span class="envelope-icon" aria-hidden="true">
+            <svg
+                class="envelope-closed"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <rect x="3" y="5" width="18" height="14" rx="1.5" />
+                <path d="m3 6 9 7 9-7" />
+            </svg>
+
+            <svg
+                class="envelope-open"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="m3 10 9-7 9 7v10H3z" />
+                <path d="m3 10 9 7 9-7" />
+            </svg>
+        </span>
+
+        <span id="envelope-label">
+            Leave me a note :)
+        </span>
+    </button>
+
+    <div
+        id="envelope-content"
+        class="envelope-content"
+        inert
+    >
+        <div class="envelope-inner">
+            <form id="guestbook-form" class="pt-6 pb-2 space-y-5">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="guest-name">
+                            Name
+                            <span class="optional">(optional)</span>
+                        </label>
+
+                        <input
+                            id="guest-name"
+                            name="name"
+                            type="text"
+                            placeholder="Anonymous"
+                            maxlength="50"
+                            autocomplete="nickname"
+                        />
+                    </div>
+
+                    <div>
+                        <label for="guest-website">
+                            Website
+                            <span class="optional">(optional)</span>
+                        </label>
+
+                        <input
+                            id="guest-website"
+                            name="website"
+                            type="text"
+                            inputmode="url"
+                            placeholder="https://"
+                            maxlength="250"
+                            autocomplete="url"
+                        />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="guest-message">Message</label>
+
+                    <textarea
+                        id="guest-message"
+                        name="message"
+                        rows="4"
+                        maxlength="300"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="flex justify-between items-center">
+                    <button
+                        id="submit-note"
+                        type="submit"
+                        class="text-button text-sm"
+                        disabled
+                    >
+                        Send note
+                    </button>
+
+                    <span
+                        id="character-count"
+                        class="text-xs text-gray-500"
+                    ></span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <p
+        id="form-status"
+        class="text-sm mt-3"
+        role="status"
+    ></p>
+
+    <hr class="my-8 border-gray-200" />
+
+    <p
+        id="entry-count"
+        class="text-sm text-gray-500 mb-6"
+        aria-live="polite"
+    >
+        Loading notes...
+    </p>
+
+    <div id="guestbook-entries" class="space-y-7"></div>
+
+    <p
+        id="entries-status"
+        class="text-sm text-gray-500"
+        role="status"
+    ></p>
+
+    <button
+        id="load-more"
+        type="button"
+        class="text-button text-sm mt-8"
+        hidden
+    >
+        Read more notes
+    </button>
 </Base>
+
+<style>
+    .envelope-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font: inherit;
+        font-size: 0.9rem;
+        color: #555;
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+
+    .envelope-toggle:hover {
+        color: black;
+    }
+
+    .envelope-icon {
+        position: relative;
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+    }
+
+    .envelope-icon svg {
+        position: absolute;
+        inset: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .envelope-closed {
+        opacity: 1;
+    }
+
+    .envelope-open {
+        opacity: 0;
+    }
+
+    .envelope-toggle[aria-expanded="true"] .envelope-closed {
+        opacity: 0;
+    }
+
+    .envelope-toggle[aria-expanded="true"] .envelope-open {
+        opacity: 1;
+    }
+
+    #envelope-label {
+        border-bottom: 1px solid #b5b5b5;
+        transition: border-color 0.2s ease;
+    }
+
+    .envelope-toggle:hover #envelope-label {
+        border-color: black;
+    }
+
+    .envelope-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition:
+            grid-template-rows 0.3s ease,
+            opacity 0.25s ease;
+    }
+
+    .envelope-content.is-open {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+
+    .envelope-inner {
+        overflow: hidden;
+        min-height: 0;
+    }
+
+    label {
+        display: block;
+        font-size: 0.875rem;
+        margin-bottom: 6px;
+    }
+
+    .optional {
+        color: #888;
+        font-size: 0.75rem;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 0.95rem;
+        color: black;
+        background: transparent;
+        border-radius: 0;
+        transition: border-color 0.2s ease;
+    }
+
+    input {
+        border: none;
+        border-bottom: 1px solid #b5b5b5;
+        padding: 7px 0;
+    }
+
+    textarea {
+        border: 1px solid #b5b5b5;
+        padding: 10px;
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    input:focus,
+    textarea:focus {
+        outline: none;
+        border-color: black;
+    }
+
+    input::placeholder {
+        color: #999;
+    }
+
+    .text-button {
+        color: #555;
+        border-bottom: 1px solid #b5b5b5;
+        cursor: pointer;
+        transition:
+            color 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .text-button:hover {
+        color: black;
+        border-color: black;
+    }
+
+    button:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+    button:focus-visible {
+        outline: 1px solid black;
+        outline-offset: 5px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .envelope-content,
+        .envelope-icon svg {
+            transition: none;
+        }
+    }
+</style>
+
+<script>
+    import { db } from "../lib/firebase";
+
+    import {
+        collection,
+        addDoc,
+        getDocs,
+        getCount,
+        query,
+        orderBy,
+        limit,
+        startAfter,
+        serverTimestamp,
+        type QueryDocumentSnapshot,
+    } from "firebase/firestore/lite";
+
+    const entriesRef = collection(db, "guestbook");
+    const pageSize = 20;
+
+    const toggle = document.querySelector<HTMLButtonElement>(
+        "#envelope-toggle"
+    )!;
+
+    const envelope = document.querySelector<HTMLDivElement>(
+        "#envelope-content"
+    )!;
+
+    const envelopeLabel = document.querySelector<HTMLSpanElement>(
+        "#envelope-label"
+    )!;
+
+    const form = document.querySelector<HTMLFormElement>(
+        "#guestbook-form"
+    )!;
+
+    const nameInput = document.querySelector<HTMLInputElement>(
+        "#guest-name"
+    )!;
+
+    const websiteInput = document.querySelector<HTMLInputElement>(
+        "#guest-website"
+    )!;
+
+    const messageInput = document.querySelector<HTMLTextAreaElement>(
+        "#guest-message"
+    )!;
+
+    const submitButton = document.querySelector<HTMLButtonElement>(
+        "#submit-note"
+    )!;
+
+    const loadMoreButton = document.querySelector<HTMLButtonElement>(
+        "#load-more"
+    )!;
+
+    const characterCount = document.querySelector<HTMLSpanElement>(
+        "#character-count"
+    )!;
+
+    const entryCount = document.querySelector<HTMLParagraphElement>(
+        "#entry-count"
+    )!;
+
+    const entriesContainer = document.querySelector<HTMLDivElement>(
+        "#guestbook-entries"
+    )!;
+
+    const formStatus = document.querySelector<HTMLParagraphElement>(
+        "#form-status"
+    )!;
+
+    const entriesStatus = document.querySelector<HTMLParagraphElement>(
+        "#entries-status"
+    )!;
+
+    let isOpen = false;
+    let isLoading = false;
+    let isSubmitting = false;
+
+    let lastDocument: QueryDocumentSnapshot | null = null;
+    let statusTimeout: number | undefined;
+
+    function setEnvelope(open: boolean) {
+        isOpen = open;
+
+        envelope.classList.toggle("is-open", open);
+        envelope.inert = !open;
+
+        toggle.setAttribute("aria-expanded", String(open));
+
+        envelopeLabel.textContent = open
+            ? "Close envelope"
+            : "Leave me a note";
+    }
+
+    toggle.addEventListener("click", () => {
+        setEnvelope(!isOpen);
+    });
+
+    messageInput.addEventListener("input", () => {
+        const length = messageInput.value.length;
+
+        characterCount.textContent =
+            length > 0 ? `${length}/300` : "";
+    });
+
+    function normalizeWebsite(value: string): string {
+        const website = value.trim();
+
+        if (!website) return "";
+
+        const withProtocol = /^[a-z][a-z0-9+.-]*:/i.test(website)
+            ? website
+            : `https://${website}`;
+
+        const url = new URL(withProtocol);
+
+        if (
+            url.protocol !== "https:" &&
+            url.protocol !== "http:"
+        ) {
+            throw new Error("Invalid website");
+        }
+
+        if (
+            !url.hostname ||
+            url.username ||
+            url.password ||
+            url.href.length > 250
+        ) {
+            throw new Error("Invalid website");
+        }
+
+        return url.href;
+    }
+
+    function formatDate(date: Date) {
+        return date.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+        }).toLowerCase();
+    }
+
+    function updateButtons() {
+        submitButton.disabled = isLoading || isSubmitting;
+        loadMoreButton.disabled = isLoading || isSubmitting;
+        toggle.disabled = isSubmitting;
+    }
+
+    function renderEntry(data: any) {
+        const entry = document.createElement("article");
+
+        const heading = document.createElement("div");
+        heading.className =
+            "flex items-baseline justify-between gap-4 mb-1";
+
+        const name = document.createElement("span");
+        name.className = "font-medium break-words min-w-0";
+
+        const displayName = data.name?.trim() || "Anonymous";
+
+        let website = "";
+
+        try {
+            website = normalizeWebsite(data.website || "");
+        } catch {
+            website = "";
+        }
+
+        if (website) {
+            const link = document.createElement("a");
+
+            link.href = website;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer nofollow ugc";
+            link.textContent = displayName;
+
+            link.className =
+                "underline decoration-gray-400 underline-offset-4";
+
+            name.appendChild(link);
+        } else {
+            name.textContent = displayName;
+        }
+
+        const date = document.createElement("time");
+        date.className = "text-xs text-gray-500 shrink-0";
+
+        if (data.createdAt?.toDate) {
+            const createdAt = data.createdAt.toDate();
+
+            date.textContent = formatDate(createdAt);
+            date.dateTime = createdAt.toISOString();
+        }
+
+        const message = document.createElement("p");
+
+        message.className = "whitespace-pre-wrap break-words";
+        message.textContent = data.message;
+
+        heading.append(name, date);
+        entry.append(heading, message);
+
+        entriesContainer.appendChild(entry);
+    }
+
+    async function updateCount() {
+        try {
+            const snapshot = await getCount(entriesRef);
+            const count = snapshot.data().count;
+
+            if (count === 0) {
+                entryCount.textContent = "No notes yet.";
+            } else if (count === 1) {
+                entryCount.textContent = "1 note and counting.";
+            } else {
+                entryCount.textContent =
+                    `${count} notes and counting.`;
+            }
+        } catch {
+            entryCount.textContent = "";
+        }
+    }
+
+    async function loadEntries(reset = false) {
+        if (isLoading) return;
+
+        isLoading = true;
+        updateButtons();
+
+        entriesStatus.textContent = "";
+
+        try {
+            const entriesQuery = reset || !lastDocument
+                ? query(
+                    entriesRef,
+                    orderBy("createdAt", "desc"),
+                    limit(pageSize)
+                )
+                : query(
+                    entriesRef,
+                    orderBy("createdAt", "desc"),
+                    startAfter(lastDocument),
+                    limit(pageSize)
+                );
+
+            const snapshot = await getDocs(entriesQuery);
+
+            if (reset) {
+                entriesContainer.replaceChildren();
+                lastDocument = null;
+            }
+
+            snapshot.docs.forEach((doc) => {
+                renderEntry(doc.data());
+            });
+
+            if (!snapshot.empty) {
+                lastDocument =
+                    snapshot.docs[snapshot.docs.length - 1];
+            }
+
+            loadMoreButton.hidden =
+                snapshot.size < pageSize;
+
+            if (reset && snapshot.empty) {
+                entriesStatus.textContent =
+                    "Be the first to leave a note!";
+            }
+
+            if (reset) {
+                await updateCount();
+            }
+        } catch (error) {
+            console.error(error);
+
+            if (reset) {
+                entryCount.textContent = "";
+            }
+
+            entriesStatus.textContent =
+                "Couldn't load the notes. Please try refreshing.";
+        } finally {
+            isLoading = false;
+            updateButtons();
+        }
+    }
+
+    loadMoreButton.addEventListener("click", () => {
+        loadEntries();
+    });
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (isSubmitting || isLoading) return;
+
+        window.clearTimeout(statusTimeout);
+        formStatus.textContent = "";
+
+        const name = nameInput.value.trim();
+        const message = messageInput.value.trim();
+
+        if (
+            !message ||
+            message.length > 300 ||
+            name.length > 50
+        ) {
+            formStatus.textContent =
+                "Please enter a valid message.";
+            return;
+        }
+
+        let website: string;
+
+        try {
+            website = normalizeWebsite(websiteInput.value);
+        } catch {
+            formStatus.textContent =
+                "Please enter a valid website URL.";
+            return;
+        }
+
+        isSubmitting = true;
+        updateButtons();
+
+        submitButton.textContent = "Sending...";
+
+        try {
+            await addDoc(entriesRef, {
+                name,
+                website,
+                message,
+                createdAt: serverTimestamp(),
+            });
+
+            form.reset();
+            characterCount.textContent = "";
+
+            setEnvelope(false);
+
+            formStatus.textContent = "Note delivered!";
+
+            statusTimeout = window.setTimeout(() => {
+                formStatus.textContent = "";
+            }, 4500);
+
+            await loadEntries(true);
+        } catch (error) {
+            console.error(error);
+
+            formStatus.textContent =
+                "Couldn't send your note. Please try again.";
+        } finally {
+            isSubmitting = false;
+            submitButton.textContent = "Send note";
+            updateButtons();
+
+            if (!isOpen) {
+                toggle.focus();
+            }
+        }
+    });
+
+    loadEntries(true);
+</script>
