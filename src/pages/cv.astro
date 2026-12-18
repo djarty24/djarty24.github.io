@@ -40,7 +40,7 @@ import { email, github } from "../lib/contact";
             </div>
         </section>
 
-        <!-- 
+        <!--
         <section>
             <h2>Research Experience</h2>
 
@@ -71,7 +71,8 @@ import { email, github } from "../lib/contact";
             </div>
         </section> -->
 
-        <!-- <section>
+        <!--
+        <section>
             <h2>Projects</h2>
 
             <div class="entry">
@@ -118,7 +119,7 @@ import { email, github } from "../lib/contact";
     }
 
     .contact {
-        font-size: 0.8rem;
+        font-size: 0.9rem;
         color: #555;
         margin-top: 0.25rem;
     }
@@ -189,14 +190,65 @@ import { email, github } from "../lib/contact";
         display: none;
     }
 
+    /* PDF page configuration */
+
+    @page {
+        size: letter;
+        margin: 0;
+    }
+
     @media print {
-        .download-button {
-            display: none;
+        :global(html),
+        :global(body) {
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: white !important;
+            color: black !important;
         }
 
+        /* Remove the website layout */
+
+        :global(header),
+        :global(footer),
+        :global(nav) {
+            display: none !important;
+        }
+
+        :global(body :has(.cv)) {
+            display: block !important;
+            width: 100% !important;
+            max-width: none !important;
+            min-height: 0 !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .download-button {
+            display: none !important;
+        }
+
+        /* CV document formatting */
+
         .cv {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: none;
+            padding: 0.5in;
+            margin: 0;
+
             font-size: 11pt;
             line-height: 1.4;
+
+            color: black;
+            background: white;
+        }
+
+        .cv-heading {
+            margin-bottom: 1.5rem;
         }
 
         h1 {
@@ -223,11 +275,11 @@ import { email, github } from "../lib/contact";
         }
 
         .screen-only {
-            display: none;
+            display: none !important;
         }
 
         .print-only {
-            display: inline;
+            display: inline !important;
         }
 
         .contact a {
@@ -242,7 +294,10 @@ import { email, github } from "../lib/contact";
 </style>
 
 <script>
-    document.getElementById("download-cv")?.addEventListener("click", () => {
-        window.print();
-    });
+    document
+        .getElementById("download-cv")
+        ?.addEventListener("click", async () => {
+            await document.fonts.ready;
+            window.print();
+        });
 </script>
