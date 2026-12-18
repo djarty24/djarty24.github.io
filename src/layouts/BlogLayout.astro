@@ -15,7 +15,7 @@ const { posts, tags, activeTag = "all" } = Astro.props;
 <Base title="blog | revati tambe">
     <h1 class="text-3xl font-medium my-4 mb-6">Blog</h1>
 
-    <p class="mb-6">An informal collection of my observations & ideas... I guess a more fitting name would be my field notes, but I like the word blog better.</p>
+    <p class="mb-6">An informal collection of my observations & ideas.</p>
 
     <div class="flex flex-wrap gap-4 text-sm mb-8">
         <a href="/blog" class:list={[{ "font-bold": activeTag === "all" }]}>
